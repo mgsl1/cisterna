@@ -1,0 +1,764 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="shortcut icon" href="images/favicon.ico">
+    <title>سياسة الخصوصية — Cisterna</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <style>
+        *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+        :root {
+            --lime: #0E7FBF;
+            --lime-accent: #1DA1E8;
+            --lime-bright: #5EC8FF;
+            --lime-dark: #0A5E8C;
+            --lime-glow: rgba(14,127,191,0.18);
+            --lime-soft: #DCF0FB;
+            --lime-lighter: #F0F8FD;
+            --black: #0D0D0D;
+            --white: #ffffff;
+            --bg: #FFFFFF;
+            --bg-light: #F8FAFB;
+            --gray-100: #f4f4f4;
+            --gray-200: #E5E7EB;
+            --gray-300: #d1d5db;
+            --gray-500: #6B7280;
+            --gray-700: #374151;
+            --orange: #F97316;
+            --warning: #F59E0B;
+            --surface: #fff;
+            --radius-sm: 10px;
+            --radius-md: 18px;
+            --radius-lg: 28px;
+            --radius-xl: 36px;
+            --radius-pill: 100px;
+            --shadow-sm: 0 2px 10px rgba(0,0,0,0.06);
+            --shadow-md: 0 8px 28px rgba(0,0,0,0.09);
+            --shadow-lg: 0 24px 64px rgba(0,0,0,0.13);
+            --shadow-lime: 0 8px 32px rgba(14,127,191,0.3);
+        }
+
+        html { scroll-behavior: smooth; }
+
+        body {
+            font-family: 'Cairo', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: #fff;
+            color: var(--black);
+            -webkit-font-smoothing: antialiased;
+            overflow-x: hidden;
+        }
+
+        /* ══════════════════════════════════
+           NAVBAR
+        ══════════════════════════════════ */
+        .navbar {
+            position: fixed;
+            top: 0; left: 0; right: 0;
+            z-index: 200;
+            padding: 0 52px;
+            height: 72px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .navbar.scrolled {
+            background: rgba(255,255,255,0.97);
+            backdrop-filter: blur(28px);
+            -webkit-backdrop-filter: blur(28px);
+            border-bottom: 1px solid rgba(0,0,0,0.05);
+            box-shadow: 0 4px 28px rgba(0,0,0,0.06);
+            height: 66px;
+        }
+
+        .nav-left { display: flex; align-items: center; gap: 44px; }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            text-decoration: none;
+        }
+        .logo-img {
+            height: 40px;
+            width: auto;
+            object-fit: contain;
+            display: block;
+        }
+        .logo-text {
+            font-size: 26px;
+            font-weight: 900;
+            color: #fff;
+            letter-spacing: -0.5px;
+        }
+        .navbar.scrolled .logo-text { color: var(--black); }
+        .logo-text span { color: var(--lime); }
+
+        .nav-links { display: flex; gap: 2px; align-items: center; }
+        .nav-link {
+            text-decoration: none;
+            color: rgba(255,255,255,0.88);
+            font-size: 14px;
+            font-weight: 600;
+            padding: 8px 16px;
+            border-radius: var(--radius-pill);
+            transition: all 0.2s;
+            position: relative;
+        }
+        .navbar.scrolled .nav-link { color: var(--gray-700); }
+        .nav-link:hover { color: #fff; background: rgba(255,255,255,0.14); }
+        .navbar.scrolled .nav-link:hover { background: var(--lime-soft); color: var(--lime-dark); }
+
+        .nav-right { display: flex; align-items: center; gap: 10px; }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 10px 22px;
+            border-radius: var(--radius-pill);
+            font-family: inherit;
+            font-size: 14px;
+            font-weight: 700;
+            cursor: pointer;
+            border: none;
+            transition: all 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+            text-decoration: none;
+            letter-spacing: 0.1px;
+            white-space: nowrap;
+        }
+
+        .btn-ghost {
+            background: rgba(255,255,255,0.13);
+            color: #fff;
+            border: 1.5px solid rgba(255,255,255,0.28);
+            backdrop-filter: blur(10px);
+        }
+        .navbar.scrolled .btn-ghost {
+            background: transparent;
+            color: var(--gray-700);
+            border-color: var(--gray-200);
+        }
+        .btn-ghost:hover { background: rgba(255,255,255,0.22); }
+        .navbar.scrolled .btn-ghost:hover { background: var(--gray-100); color: var(--black); border-color: var(--gray-300); }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--lime) 0%, var(--lime-accent) 100%);
+            color: #fff;
+            box-shadow: var(--shadow-lime);
+            position: relative;
+            overflow: hidden;
+        }
+        .btn-primary::before {
+            content: '';
+            position: absolute; inset: 0;
+            background: linear-gradient(135deg, rgba(255,255,255,0.15) 0%, transparent 60%);
+        }
+        .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 12px 40px rgba(14,127,191,0.45); }
+        .btn-primary:active { transform: translateY(0); }
+
+        .btn-icon { width: 17px; height: 17px; flex-shrink: 0; }
+
+        /* ══════════════════════════════════
+           PAGE HERO
+        ══════════════════════════════════ */
+        .page-hero {
+            background: linear-gradient(160deg, #0a0a0a 0%, #181818 55%, #0d1a00 100%);
+            padding: 150px 0 70px;
+            position: relative; overflow: hidden;
+            text-align: center;
+        }
+        .page-hero::before {
+            content: '';
+            position: absolute; top: -120px; right: -120px;
+            width: 420px; height: 420px; border-radius: 50%;
+            background: radial-gradient(circle, rgba(14,127,191,0.16) 0%, transparent 70%);
+        }
+        .page-hero-eyebrow {
+            display: inline-flex; align-items: center; gap: 8px;
+            background: rgba(14,127,191,0.15);
+            border: 1px solid rgba(14,127,191,0.4);
+            color: var(--lime-bright);
+            font-size: 12.5px; font-weight: 700;
+            padding: 7px 18px; border-radius: var(--radius-pill);
+            margin-bottom: 22px; position: relative; z-index: 1;
+        }
+        .page-hero-title {
+            font-size: clamp(28px, 4vw, 46px); font-weight: 900; color: #fff;
+            line-height: 1.2; letter-spacing: -1.5px; margin-bottom: 14px;
+            position: relative; z-index: 1;
+        }
+        .page-hero-sub {
+            font-size: 14px; color: rgba(255,255,255,0.6); font-weight: 500;
+            position: relative; z-index: 1;
+        }
+
+        /* ══════════════════════════════════
+           LEGAL CONTENT
+        ══════════════════════════════════ */
+        .legal-section { padding: 80px 0; background: #fff; }
+        .legal-wrap { max-width: 820px; margin: 0 auto; }
+        .legal-block { margin-bottom: 40px; }
+        .legal-block:last-child { margin-bottom: 0; }
+        .legal-block h2 {
+            font-size: 20px; font-weight: 900; color: var(--black);
+            margin-bottom: 14px; display: flex; align-items: center; gap: 12px;
+        }
+        .legal-num {
+            display: inline-flex; align-items: center; justify-content: center;
+            width: 32px; height: 32px; border-radius: 10px;
+            background: var(--lime-soft); color: var(--lime-dark);
+            font-size: 14px; font-weight: 900; flex-shrink: 0;
+        }
+        .legal-block p {
+            font-size: 14.5px; color: var(--gray-500); line-height: 1.95;
+            font-weight: 500; margin-bottom: 12px;
+        }
+        .legal-block ul {
+            list-style: none; display: flex; flex-direction: column; gap: 10px;
+            margin-top: 12px;
+        }
+        .legal-block ul li {
+            font-size: 14px; color: var(--gray-500); font-weight: 500;
+            line-height: 1.8; padding-right: 24px; position: relative;
+        }
+        .legal-block ul li::before {
+            content: '';
+            position: absolute; right: 0; top: 9px;
+            width: 7px; height: 7px; border-radius: 50%;
+            background: var(--lime);
+        }
+        .legal-updated {
+            display: inline-flex; align-items: center; gap: 8px;
+            background: var(--lime-soft); color: var(--lime-dark);
+            font-size: 12.5px; font-weight: 700;
+            padding: 7px 16px; border-radius: var(--radius-pill);
+            margin-bottom: 36px;
+        }
+
+        /* ══════════════════════════════════
+           FOOTER — PREMIUM
+        ══════════════════════════════════ */
+        .footer { background: #080808; padding: 80px 0 40px; }
+
+        .footer-grid { display: grid; grid-template-columns: 2.2fr 1fr 1fr 1fr; gap: 64px; margin-bottom: 60px; }
+
+        .footer-logo {
+            font-family: 'Cairo', sans-serif;
+            font-size: 24px; font-weight: 900; color: #fff; letter-spacing: -0.5px;
+            margin-bottom: 18px; display: flex; align-items: center; gap: 10px;
+        }
+        .footer-logo-img { height: 38px; width: auto; object-fit: contain;  }
+        .footer-logo span { color: var(--lime); }
+
+        .footer-desc { font-size: 13.5px; color: rgba(255,255,255,0.36); line-height: 1.8; margin-bottom: 28px; }
+
+        .social-row { display: flex; gap: 10px; flex-wrap: wrap; }
+        .social-icon {
+            width: 44px; height: 44px; border-radius: 14px;
+            background: rgba(255,255,255,0.04);
+            border: 1.5px solid rgba(255,255,255,0.08);
+            display: flex; align-items: center; justify-content: center;
+            color: rgba(255,255,255,0.5); text-decoration: none;
+            transition: all 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+        .social-icon svg { width: 18px; height: 18px; }
+        .social-icon:hover { transform: translateY(-3px) scale(1.08); border-color: transparent; }
+
+        .social-icon.facebook:hover  { background: #1877F2; color: #fff; box-shadow: 0 6px 20px rgba(24,119,242,0.4); }
+        .social-icon.instagram:hover { background: linear-gradient(135deg, #F58529, #DD2A7B, #8134AF, #515BD4); color: #fff; box-shadow: 0 6px 20px rgba(221,42,123,0.4); }
+        .social-icon.twitter:hover   { background: #000; color: #fff; box-shadow: 0 6px 20px rgba(0,0,0,0.5); }
+        .social-icon.whatsapp:hover  { background: #25D366; color: #fff; box-shadow: 0 6px 20px rgba(37,211,102,0.4); }
+        .social-icon.tiktok:hover    { background: #010101; color: #fff; box-shadow: 0 6px 20px rgba(105,201,208,0.4); }
+        .social-icon.youtube:hover   { background: #FF0000; color: #fff; box-shadow: 0 6px 20px rgba(255,0,0,0.4); }
+
+        .footer-col h4 {
+            font-size: 13px; font-weight: 800;
+            color: rgba(255,255,255,0.8);
+            margin-bottom: 24px;
+            letter-spacing: 0.8px;
+            text-transform: uppercase;
+        }
+        .footer-links { display: flex; flex-direction: column; gap: 14px; }
+        .footer-link { font-size: 13.5px; color: rgba(255,255,255,0.38); text-decoration: none; transition: color 0.2s; font-weight: 500; }
+        .footer-link:hover { color: var(--lime); }
+
+        .footer-store-btns { display: flex; flex-direction: column; gap: 10px; margin-top: 28px; }
+        .footer-store-btn {
+            display: inline-flex; align-items: center;
+            background: transparent;
+            border: none;
+            border-radius: 0;
+            padding: 0;
+            text-decoration: none; color: #fff;
+            transition: all 0.22s;
+            line-height: 0;
+        }
+        .footer-store-btn:hover { opacity: 0.85; transform: translateY(-2px); }
+        .footer-store-btn-img { height: 44px; width: auto; display: block; border-radius: 10px; }
+
+        .footer-bottom {
+            display: flex; justify-content: space-between; align-items: center;
+            padding-top: 30px; border-top: 1px solid rgba(255,255,255,0.06);
+            font-size: 12.5px; color: rgba(255,255,255,0.24);
+        }
+        .footer-bottom a { color: rgba(255,255,255,0.24); text-decoration: none; transition: color 0.2s; }
+        .footer-bottom a:hover { color: var(--lime); }
+
+        /* ══════════════════════════════════
+           MOBILE MENU
+        ══════════════════════════════════ */
+        .hamburger {
+            display: none;
+            align-items: center;
+            justify-content: center;
+            width: 38px; height: 38px;
+            border-radius: 10px;
+            border: 1.5px solid rgba(255,255,255,0.28);
+            background: rgba(255,255,255,0.13);
+            backdrop-filter: blur(10px);
+            cursor: pointer;
+            transition: all 0.22s;
+            flex-shrink: 0;
+            padding: 0;
+        }
+        .navbar.scrolled .hamburger { background: transparent; border-color: var(--gray-200); }
+        .hamburger svg {
+            width: 18px; height: 18px;
+            stroke: #fff;
+            transition: all 0.25s;
+        }
+        .navbar.scrolled .hamburger svg { stroke: var(--gray-700); }
+        .hamburger .icon-close { display: none; }
+        .hamburger.active .icon-menu { display: none; }
+        .hamburger.active .icon-close { display: block; }
+
+        .mobile-menu {
+            position: fixed;
+            top: 0; right: 0; left: 0;
+            background: #fff;
+            box-shadow: 0 12px 40px rgba(0,0,0,0.12);
+            border-radius: 0 0 var(--radius-xl) var(--radius-xl);
+            padding: 80px 22px 24px;
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+            transform: translateY(-100%);
+            opacity: 0;
+            visibility: hidden;
+            transition: transform 0.35s cubic-bezier(0.34,1.56,0.64,1), opacity 0.3s ease, visibility 0.3s;
+            z-index: 150;
+        }
+        .mobile-menu.open {
+            transform: translateY(0);
+            opacity: 1;
+            visibility: visible;
+        }
+        .mobile-menu .nav-link {
+            color: var(--gray-700);
+            font-size: 15px;
+            padding: 12px 16px;
+            border-radius: var(--radius-md);
+            text-align: right;
+        }
+        .mobile-menu .nav-link:hover { background: var(--lime-soft); color: var(--lime-dark); }
+        .mobile-menu .btn { width: 100%; justify-content: center; margin-top: 6px; font-size: 13.5px; padding: 11px 20px; }
+        .mobile-menu .btn-ghost {
+            background: transparent;
+            color: var(--gray-700);
+            border-color: var(--gray-200);
+        }
+
+        /* ══════════════════════════════════
+           LOADING & EMPTY STATES
+        ══════════════════════════════════ */
+        .policy-loading {
+            text-align: center;
+            padding: 60px 20px;
+            color: var(--gray-300);
+        }
+        .policy-loading svg {
+            width: 48px; height: 48px;
+            margin-bottom: 16px;
+            animation: spin 1s linear infinite;
+        }
+        @keyframes spin {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+        .policy-error {
+            text-align: center;
+            padding: 40px 20px;
+            background: #FEF2F2;
+            border: 1px solid #FECACA;
+            border-radius: var(--radius-lg);
+            color: #991B1B;
+        }
+        .policy-error h3 { font-size: 18px; font-weight: 800; margin-bottom: 8px; }
+        .policy-error p { font-size: 14px; }
+
+        @media (max-width: 768px) {
+            .navbar { padding: 0 16px; gap: 8px; }
+            .nav-links { display: none; }
+            .hamburger { display: flex; }
+            .nav-right { gap: 6px; }
+            .nav-right .btn { padding: 8px 14px; font-size: 12px; gap: 6px; }
+            .nav-right .btn .btn-icon { width: 14px; height: 14px; }
+            .container { padding: 0 20px; }
+            .page-hero { padding: 110px 0 50px; }
+            .legal-section { padding: 50px 0; }
+            .footer-grid { grid-template-columns: 1fr; gap: 36px; }
+            .footer-bottom { flex-direction: column; gap: 12px; text-align: center; }
+        }
+    </style>
+</head>
+<body>
+
+<!-- ════ NAVBAR ════ -->
+<nav class="navbar" id="navbar">
+    <div class="nav-left">
+        <a href="index.html" class="logo">
+            <img src="images/logo.png" alt="Cisterna" class="logo-img">
+            <span class="logo-text">Cisterna<span>.</span></span>
+        </a>
+        <div class="nav-links">
+            <a href="index.html#how" class="nav-link">كيف يعمل</a>
+            <a href="index.html#features" class="nav-link">المميزات</a>
+            <a href="index.html#download" class="nav-link">حمّل التطبيق</a>
+            <a href="index.html#comments" class="nav-link">تعليقاتكم</a>
+        </div>
+    </div>
+    <div class="nav-right">
+        <a href="driver.html" class="btn btn-ghost">
+            <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="10"/><path d="M12 8v4l3 3"/>
+            </svg>
+            <span>للسائقين</span>
+        </a>
+        <a href="index.html#download" class="btn btn-primary">
+            <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/>
+            </svg>
+            <span>حمّل التطبيق</span>
+        </a>
+        <button class="hamburger" id="hamburger" onclick="toggleMobileMenu()" aria-label="القائمة">
+            <svg class="icon-menu" viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="3" y1="6" x2="21" y2="6"/>
+                <line x1="3" y1="12" x2="17" y2="12"/>
+                <line x1="3" y1="18" x2="13" y2="18"/>
+            </svg>
+            <svg class="icon-close" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="5" y1="5" x2="19" y2="19"/>
+                <line x1="19" y1="5" x2="5" y2="19"/>
+            </svg>
+        </button>
+    </div>
+</nav>
+
+<!-- ════ MOBILE MENU ════ -->
+<div class="mobile-menu" id="mobileMenu">
+    <a href="index.html#how" class="nav-link">كيف يعمل</a>
+    <a href="index.html#features" class="nav-link">المميزات</a>
+    <a href="index.html#download" class="nav-link">حمّل التطبيق</a>
+    <a href="index.html#comments" class="nav-link">تعليقاتكم</a>
+    <a href="driver.html" class="btn btn-ghost">
+        <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="10"/><path d="M12 8v4l3 3"/>
+        </svg>
+        <span>للسائقين</span>
+    </a>
+    <a href="index.html#download" class="btn btn-primary">
+        <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/>
+        </svg>
+        <span>حمّل التطبيق</span>
+    </a>
+</div>
+
+<!-- ════ PAGE HERO ════ -->
+<section class="page-hero">
+    <div class="container">
+        <div class="page-hero-eyebrow">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+            سياسة الخصوصية
+        </div>
+        <h1 class="page-hero-title">خصوصيتك تهمنا</h1>
+        <p class="page-hero-sub">كيف نجمع بياناتك ونستخدمها ونحميها داخل تطبيق Cisterna</p>
+    </div>
+</section>
+
+<!-- ════ PRIVACY CONTENT ════ -->
+<section class="legal-section">
+    <div class="container">
+        <div class="legal-wrap" id="policy-content-container">
+            <!-- يتم ملء هذا المحتوى ديناميكياً من Firebase -->
+            <div class="policy-loading" id="policy-loading">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M21 12a9 9 0 11-6.219-8.56"/>
+                </svg>
+                <p>جارٍ تحميل سياسة الخصوصية...</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ════ FOOTER ════ -->
+<footer class="footer">
+    <div class="container">
+        <div class="footer-grid">
+            <div>
+                <div class="footer-logo">
+                    <img src="images/logo.png" alt="Cisterna" class="footer-logo-img">
+                    <span>Cisterna</span>
+                </div>
+                <p class="footer-desc">منصة رقمية متكاملة لبيع وتوزيع المياه — نوصل مياه الشرب والمياه الصناعية بأمان وسرعة لأي مكان في المدينة.</p>
+
+                <div class="social-row">
+                    <a href="#" class="social-icon facebook" title="Facebook">
+                        <svg viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M18 2h-3a5 5 0 00-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 011-1h3z"/>
+                        </svg>
+                    </a>
+                    <a href="#" class="social-icon instagram" title="Instagram">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <rect x="2" y="2" width="20" height="20" rx="5"/>
+                            <path d="M16 11.37A4 4 0 1112.63 8 4 4 0 0116 11.37z"/>
+                            <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/>
+                        </svg>
+                    </a>
+                    <a href="#" class="social-icon tiktok" title="TikTok">
+                        <svg viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M19.59 6.69a4.83 4.83 0 01-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 01-2.88 2.5 2.89 2.89 0 01-2.89-2.89 2.89 2.89 0 012.89-2.89c.28 0 .54.04.79.1V9.01a6.28 6.28 0 00-.79-.05 6.34 6.34 0 00-6.34 6.34 6.34 6.34 0 006.34 6.34 6.34 6.34 0 006.33-6.34V8.63a8.17 8.17 0 004.78 1.52V6.69a4.85 4.85 0 01-1-.0z"/>
+                        </svg>
+                    </a>
+                    <a href="#" class="social-icon twitter" title="X / Twitter">
+                        <svg viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/>
+                        </svg>
+                    </a>
+                    <a href="#" class="social-icon whatsapp" title="WhatsApp">
+                        <svg viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+                        </svg>
+                    </a>
+                    <a href="#" class="social-icon youtube" title="YouTube">
+                        <svg viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M22.54 6.42a2.78 2.78 0 00-1.95-1.97C18.88 4 12 4 12 4s-6.88 0-8.59.46A2.78 2.78 0 001.46 6.42 29 29 0 001 12a29 29 0 00.46 5.58A2.78 2.78 0 003.41 19.6C5.12 20 12 20 12 20s6.88 0 8.59-.4a2.78 2.78 0 001.95-1.97A29 29 0 0023 12a29 29 0 00-.46-5.58zM9.75 15.02V8.98L15.5 12l-5.75 3.02z"/>
+                        </svg>
+                    </a>
+                </div>
+
+                <div class="footer-store-btns">
+                    <a href="#" class="footer-store-btn" data-store="play">
+                        <img src="images/play1.png" alt="Google Play" class="footer-store-btn-img"
+                             onerror="this.style.display='none'; this.nextElementSibling.style.display='flex'">
+                        <div style="display:none; align-items:center; gap:8px;">
+                            <div class="footer-store-btn-icon"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M3.18 23.76c.35.2.76.2 1.09.03l11.37-6.44-2.41-2.41-10.05 8.82zM.5 1.4C.19 1.74 0 2.25 0 2.91v18.18c0 .66.19 1.17.5 1.51l.08.08 10.18-10.18v-.24L.58 1.32.5 1.4zM20.42 10.55l-2.89-1.64-2.71 2.71 2.71 2.71 2.91-1.65c.83-.47.83-1.24-.02-1.13zM4.27.24L15.64 6.68l-2.41 2.41L3.18.27C3.51.1 3.92.1 4.27.24z"/></svg></div>
+                            <div><div class="footer-store-btn-text-sm">حمّل من</div><div class="footer-store-btn-text-lg">Google Play</div></div>
+                        </div>
+                    </a>
+                    <a href="#" class="footer-store-btn" data-store="app">
+                        <img src="images/app1.png" alt="App Store" class="footer-store-btn-img"
+                             onerror="this.style.display='none'; this.nextElementSibling.style.display='flex'">
+                        <div style="display:none; align-items:center; gap:8px;">
+                            <div class="footer-store-btn-icon"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.8-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M13 3.5c.73-.83 1.94-1.46 2.94-1.5.13 1.17-.34 2.35-1.04 3.19-.69.85-1.83 1.51-2.95 1.42-.15-1.15.41-2.35 1.05-3.11z"/></svg></div>
+                            <div><div class="footer-store-btn-text-sm">حمّل من</div><div class="footer-store-btn-text-lg">App Store</div></div>
+                        </div>
+                    </a>
+                </div>
+            </div>
+
+            <div class="footer-col">
+                <h4>التطبيق</h4>
+                <div class="footer-links">
+                    <a href="index.html#download" class="footer-link">حمّل للـ iPhone</a>
+                    <a href="index.html#download" class="footer-link">حمّل للـ Android</a>
+                    <a href="index.html#how" class="footer-link">كيف يعمل</a>
+                    <a href="index.html#features" class="footer-link">المميزات</a>
+                </div>
+            </div>
+            <div class="footer-col">
+                <h4>الشركة</h4>
+                <div class="footer-links">
+                    <a href="about.html" class="footer-link">من نحن</a>
+                    <a href="driver.html" class="footer-link">انضم كسائق</a>
+                    <a href="index.html#comments" class="footer-link">الوظائف</a>
+                    <a href="index.html#comments" class="footer-link">اتصل بنا</a>
+                </div>
+            </div>
+            <div class="footer-col">
+                <h4>المساعدة</h4>
+                <div class="footer-links">
+                    <a href="index.html#comments" class="footer-link">مركز الدعم</a>
+                    <a href="privacy.html" class="footer-link">سياسة الخصوصية</a>
+                    <a href="index.html#comments" class="footer-link">تواصل معنا</a>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <span>© 2025 Cisterna — جميع الحقوق محفوظة</span>
+            <div style="display:flex;gap:20px">
+                <a href="privacy.html">الخصوصية</a>
+                <a href="terms.html">الشروط</a>
+                <a href="privacy.html">الكوكيز</a>
+            </div>
+        </div>
+    </div>
+</footer>
+
+<script>
+    /* ── NAVBAR SCROLL ── */
+    const navbar = document.getElementById('navbar');
+    window.addEventListener('scroll', () => {
+        navbar.classList.toggle('scrolled', window.scrollY > 24);
+    }, { passive: true });
+
+    /* ── MOBILE MENU ── */
+    const hamburger = document.getElementById('hamburger');
+    const mobileMenu = document.getElementById('mobileMenu');
+    function toggleMobileMenu() {
+        hamburger.classList.toggle('active');
+        mobileMenu.classList.toggle('open');
+    }
+    mobileMenu.querySelectorAll('a').forEach(link => {
+        link.addEventListener('click', () => {
+            hamburger.classList.remove('active');
+            mobileMenu.classList.remove('open');
+        });
+    });
+</script>
+
+<!-- ════════════════════════════════════════════════
+     FIREBACKEND INTEGRATION — سياسة الخصوصية
+     ════════════════════════════════════════════════ -->
+<script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+    import { getFirestore, doc, getDoc, collection, getDocs } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+    const firebaseConfig = {
+        apiKey: "AIzaSyDlK024Zv2eoZjYrx0XujtJMNxUkEk2bWU",
+        authDomain: "cisterna-22630.firebaseapp.com",
+        projectId: "cisterna-22630",
+        storageBucket: "cisterna-22630.firebasestorage.app",
+        messagingSenderId: "850141445924",
+        appId: "1:850141445924:web:9299405fe3e8bea53ebdb1"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const db = getFirestore(app);
+
+    /* ── جلب إعدادات التطبيق من Firestore — settings/app_settings (نفس مسار الداشبورد) ── */
+    async function loadAppSettings() {
+        try {
+            const docRef = doc(db, 'settings', 'app_settings');
+            const docSnap = await getDoc(docRef);
+            if (!docSnap.exists()) return null;
+            return docSnap.data();
+        } catch (e) {
+            console.warn('privacy: فشل تحميل الإعدادات', e);
+            return null;
+        }
+    }
+
+    /* ── تطبيق روابط التواصل الاجتماعي ── */
+    function applySocialLinks(s) {
+        const social = s.social || {};
+        const map = {
+            facebook:  social.facebook,
+            instagram: social.instagram,
+            twitter:   social.twitter,
+            youtube:   social.youtube,
+            whatsapp:  social.whatsapp,
+            tiktok:    social.telegram, // لا يوجد حقل تيك توك في الداشبورد حالياً؛ احتياطي
+        };
+        Object.entries(map).forEach(([cls, url]) => {
+            if (!url || url === 'EMPTY') return;
+            document.querySelectorAll('.social-icon.' + cls).forEach(el => {
+                el.href = url;
+                el.target = '_blank';
+                el.rel = 'noopener noreferrer';
+            });
+        });
+    }
+
+    /* ── تطبيق روابط متاجر التطبيقات ── */
+    function applyStoreLinks(s) {
+        if (s.customerPlayStoreUrl && s.customerPlayStoreUrl !== 'EMPTY') {
+            document.querySelectorAll(".footer-store-btn[data-store='play']").forEach(el => {
+                el.href = s.customerPlayStoreUrl; el.target = '_blank';
+            });
+        }
+        if (s.customerAppStoreUrl && s.customerAppStoreUrl !== 'EMPTY') {
+            document.querySelectorAll(".footer-store-btn[data-store='app']").forEach(el => {
+                el.href = s.customerAppStoreUrl; el.target = '_blank';
+            });
+        }
+    }
+
+    /* ── تنسيق وعرض محتوى السياسة ── */
+    function renderPolicyMarkdown(raw) {
+        if (!raw || raw.trim() === '') return '';
+
+        return raw
+            .replace(/&/g, '&amp;')
+            .replace(/</g, '&lt;')
+            .replace(/>/g, '&gt;')
+            .replace(/^### (.+)$/gm, '<h2><span class="legal-num">●</span> $1</h2>')
+            .replace(/^## (.+)$/gm, '<h2><span class="legal-num">●</span> $1</h2>')
+            .replace(/^# (.+)$/gm, '<h1>$1</h1>')
+            .replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>')
+            .replace(/\*(.+?)\*/g, '<em>$1</em>')
+            .replace(/^- (.+)$/gm, '<li>$1</li>')
+            .replace(/(<li>.*?<\/li>\n?)+/g, m => `<ul>${m}</ul>`)
+            .replace(/\n\n/g, '</p><p>')
+            .replace(/\n/g, '<br>');
+    }
+
+    /* ── عرض محتوى السياسة في الصفحة ── */
+    async function renderPrivacyPolicy() {
+        const container = document.getElementById('policy-content-container');
+
+        try {
+            const settings = await loadAppSettings();
+
+            if (settings && settings.privacyAr && settings.privacyAr.trim() !== '') {
+                // ✅ المحتوى موجود في الإعدادات
+                const html = renderPolicyMarkdown(settings.privacyAr);
+                container.innerHTML = `<div class="legal-block"><p>${html}</p></div>`;
+
+                // تطبيق الإعدادات الأخرى (سوشيال + روابط المتاجر)
+                applySocialLinks(settings);
+                applyStoreLinks(settings);
+                return;
+            }
+
+            // ❌ لم يتم العثور على محتوى — عرض رسالة خطأ
+            container.innerHTML = `
+                <div class="policy-error">
+                    <h3>⚠️ تعذّر تحميل المحتوى</h3>
+                    <p>لم يتم العثور على نص سياسة الخصوصية في قاعدة البيانات.<br>
+                    يرجى التحقق من إعدادات Firebase أو المحاولة لاحقاً.</p>
+                </div>
+            `;
+
+        } catch (error) {
+            console.error('privacy: خطأ في تحميل السياسة', error);
+            container.innerHTML = `
+                <div class="policy-error">
+                    <h3>⚠️ خطأ في الاتصال</h3>
+                    <p>تعذّر الاتصال بقاعدة البيانات. يرجى التحقق من اتصال الإنترنت والمحاولة لاحقاً.</p>
+                </div>
+            `;
+        }
+    }
+
+    /* ── تشغيل عند تحميل الصفحة ── */
+    document.addEventListener('DOMContentLoaded', renderPrivacyPolicy);
+</script>
+</body>
+</html>
